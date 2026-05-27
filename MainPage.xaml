@@ -1,0 +1,105 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="CalorieEstimator.MainPage"
+             BackgroundColor="#0A0A0A">
+    <ScrollView>
+        <VerticalStackLayout Padding="24" Spacing="16">
+
+            <Image Source="logofixed.png"
+                   HeightRequest="120"
+                   HorizontalOptions="Center"
+                   Margin="0,20,0,10"/>
+
+            <Label Text="MAKROLASKURI"
+                   FontSize="22"
+                   FontAttributes="Bold"
+                   TextColor="#C8A84B"
+                   HorizontalOptions="Center"
+                  />
+
+            <!-- Etunimi -->
+            <Label Text="ETUNIMI" FontSize="11" TextColor="#888888" />
+            <Entry x:Name="etunimiEntry"
+                   Placeholder="Kirjoita etunimi"
+                   PlaceholderColor="#444444"
+                   TextColor="White"
+                   BackgroundColor="#1A1A1A"
+                   HeightRequest="48"/>
+
+            <!-- Sukunimi -->
+            <Label Text="SUKUNIMI" FontSize="11" TextColor="#888888" />
+            <Entry x:Name="sukunimiEntry"
+                   Placeholder="Kirjoita sukunimi"
+                   PlaceholderColor="#444444"
+                   TextColor="White"
+                   BackgroundColor="#1A1A1A"
+                   HeightRequest="48"/>
+
+            <!-- Ikä -->
+            <Label Text="IKÄ" FontSize="11" TextColor="#888888" />
+            <Entry x:Name="ikaEntry"
+                   Placeholder="Vuosia"
+                   PlaceholderColor="#444444"
+                   TextColor="White"
+                   BackgroundColor="#1A1A1A"
+                   Keyboard="Numeric"
+                   HeightRequest="48"/>
+
+            <!-- Sukupuoli -->
+            <Label Text="SUKUPUOLI" FontSize="11" TextColor="#888888" />
+            <Picker x:Name="sukupuoliPicker"
+                    Title="Valitse sukupuoli"
+                    TitleColor="#444444"
+                    TextColor="White"
+                    BackgroundColor="#1A1A1A"/>
+
+            <!-- Pituus -->
+            <Label Text="PITUUS (CM)" FontSize="11" TextColor="#888888" />
+            <Entry x:Name="pituusEntry"
+                   Placeholder="cm"
+                   PlaceholderColor="#444444"
+                   TextColor="White"
+                   BackgroundColor="#1A1A1A"
+                   Keyboard="Numeric"
+                   HeightRequest="48"/>
+
+            <!-- Paino -->
+            <Label Text="PAINO (KG)" FontSize="11" TextColor="#888888" />
+            <Entry x:Name="painoEntry"
+                   Placeholder="kg"
+                   PlaceholderColor="#444444"
+                   TextColor="White"
+                   BackgroundColor="#1A1A1A"
+                   Keyboard="Numeric"
+                   HeightRequest="48"/>
+
+            <!-- Aktiivisuustaso -->
+            <Label Text="AKTIIVISUUSTASO" FontSize="11" TextColor="#888888" />
+            <Picker x:Name="aktiivisuusPicker"
+                    Title="Valitse aktiivisuustaso"
+                    TitleColor="#444444"
+                    TextColor="White"
+                    BackgroundColor="#1A1A1A"/>
+
+            <!-- Tavoite -->
+            <Label Text="TAVOITE" FontSize="11" TextColor="#888888" />
+            <Picker x:Name="tavoitePicker"
+                    Title="Valitse tavoite"
+                    TitleColor="#444444"
+                    TextColor="White"
+                    BackgroundColor="#1A1A1A"/>
+
+            <Button Text="LASKE MAKROT"
+                    Clicked="LaskeMakrot_Clicked"
+                    BackgroundColor="#C8A84B"
+                    TextColor="#0A0A0A"
+                    FontAttributes="Bold"
+                    FontSize="15"
+                    HeightRequest="52"
+                    CornerRadius="4"
+                    Margin="0,10,0,0"/>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

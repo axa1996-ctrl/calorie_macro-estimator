@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="CalorieEstimator.Annoslogiikka"
+             Title="Annoslogiikka">
+
+    <VerticalStackLayout Padding="20" Spacing="15">
+        <Label Text="Makrotavoitteet (g)" FontAttributes="Bold"/>
+        <HorizontalStackLayout Spacing="10">
+            <VerticalStackLayout>
+                <Label Text="Pro"/>
+                <Entry x:Name="proTavoiteEntry" Keyboard="Numeric" WidthRequest="80" />
+            </VerticalStackLayout>
+            <VerticalStackLayout>
+                <Label Text="HH"/>
+                <Entry x:Name="hhTavoiteEntry" Keyboard="Numeric" WidthRequest="80" />
+            </VerticalStackLayout>
+            <VerticalStackLayout>
+                <Label Text="Rasva"/>
+                <Entry x:Name="rasvaTavoiteEntry" Keyboard="Numeric" WidthRequest="80" />
+            </VerticalStackLayout>
+        </HorizontalStackLayout>
+
+        <Label Text="Valitse proteiinilähde" FontSize="Medium"/>
+        <Picker x:Name="proteiiniPicker" />
+
+        <Label Text="Valitse hiilihydraattilähde" FontSize="Medium"/>
+        <Picker x:Name="hhPicker"/>
+
+        <Label Text="Valitse rasvalähde" FontSize="Medium"/>
+        <Picker x:Name="rasvaPicker"/>
+
+        <Label Text="Määrä grammoina (g)" />
+        <Entry x:Name="grammaEntry" Keyboard="Numeric"/>
+
+        <Button Text="Lisää proteiinilähde" Clicked="LisaaProteiiniClicked"/>
+        <Button Text="Lisää hiilihydraattilähde" Clicked="LisaaHiilariClicked"/>
+        <Button Text="Lisää rasvalähde" Clicked="LisaaRasvaClicked"/>
+
+
+        <Label Text="Annosrivisi:" FontAttributes="Bold"/>
+        <CollectionView x:Name="annosLista">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <StackLayout Orientation="Horizontal" Spacing="10">
+                        <Label Text="{Binding Aine.Nimi}" WidthRequest="120"/>
+                        <Label Text="{Binding Grammat}" WidthRequest="70"/>
+                        <Label Text="{Binding Pro, StringFormat='P: {0:F1}g'}" WidthRequest="80"/>
+                        <Label Text="{Binding HH, StringFormat='HH: {0:F1}g'}" WidthRequest="90"/>
+                        <Label Text="{Binding Rasva, StringFormat='R: {0:F1}g'}" WidthRequest="80"/>
+                        <Label Text="{Binding Kcal, StringFormat='Kcal: {0:F0}'}" WidthRequest="80"/>
+                    </StackLayout>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+        <Label x:Name="yhteenvetoLabel" FontAttributes="Bold" FontSize="Medium" />
+
+    </VerticalStackLayout>
+</ContentPage>
+
